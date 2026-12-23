@@ -1,0 +1,25 @@
+// The Settings window. Control IDs match settings.rs.
+#define DS_SETFONT   0x40
+#define DS_CENTER    0x800
+#define WS_POPUP     0x80000000
+#define WS_CAPTION   0xC00000
+#define WS_SYSMENU   0x80000
+#define WS_TABSTOP   0x10000
+#define ES_AUTOHSCROLL 0x80
+#define ES_READONLY  0x800
+
+100 DIALOGEX 0, 0, 270, 116
+STYLE DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Syncthing Tray Settings"
+FONT 9, "Segoe UI"
+BEGIN
+    AUTOCHECKBOX  "Start with &Windows", 101, 10, 10, 250, 12
+    AUTOCHECKBOX  "Start &Syncthing automatically", 102, 10, 25, 250, 12
+    LTEXT         "Syncthing &program:", -1, 10, 47, 250, 9
+    EDITTEXT      103, 10, 58, 138, 14, ES_AUTOHSCROLL | ES_READONLY
+    PUSHBUTTON    "&Browse...", 104, 154, 58, 50, 14
+    PUSHBUTTON    "&Detect", 106, 210, 58, 50, 14
+    CONTROL       "", 105, "SysLink", WS_TABSTOP, 10, 96, 130, 10
+    DEFPUSHBUTTON "OK", 1, 154, 92, 50, 14
+    PUSHBUTTON    "Cancel", 2, 210, 92, 50, 14
+END
